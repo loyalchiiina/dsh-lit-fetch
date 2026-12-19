@@ -1,8 +1,8 @@
 # dsh-lit-fetch
 
-> **功能描述**：免费文献与中国专利下载：给 DOI、标题或作者就能定位论文，走开放获取渠道拿到 PDF；给中国专利号（CN#########[AU]）可经 Google Patents 下载专利 PDF。不需要付费订阅，也不需要 API Key。适配 DSH 内核 0.2.2-rc.1。
+> **功能描述**：免费文献与中国专利下载：给 DOI、标题或作者就能定位论文，走开放获取渠道拿到 PDF；给中国专利号（CN#########[AU]）可经 Google Patents 下载专利 PDF。不需要付费订阅，也不需要 API Key。适配 DSH 内核 0.3.0-rc.4。
 >
-> **English**: Free literature and Chinese patent fetching: give it a DOI, a title or an author and it locates the paper and pulls the PDF through open-access routes; give it a Chinese patent number (CN#########[AU]) and it downloads the patent PDF via Google Patents. No paid subscription, no API key. Adapts DSH kernel 0.2.2-rc.1.
+> **English**: Free literature and Chinese patent fetching: give it a DOI, a title or an author and it locates the paper and pulls the PDF through open-access routes; give it a Chinese patent number (CN#########[AU]) and it downloads the patent PDF via Google Patents. No paid subscription, no API key. Adapts DSH kernel 0.3.0-rc.4.
 
 
 DSH literature fetcher — search academic papers, download PDFs by DOI (Sci-Hub mirrors with Open Access fallback), download Chinese patent PDFs via Google Patents, and generate a batch-access HTML manifest.

@@ -1,6 +1,6 @@
 # dsh-lit-fetch · 学术文献与中国专利 PDF 下载
 
-> DSH 插件。按 DOI/关键词检索学术文献元数据，遍历 Sci-Hub 镜像下载 PDF，Unpaywall 开放获取兜底；支持中国专利号（CN#########[AU]）通过 Google Patents 下载 PDF；并把拿不到的文献生成可点击的批量获取清单。
+> DSH 插件，适配 DSH 内核 0.3.0-rc.4。按 DOI/关键词检索学术文献元数据，遍历 Sci-Hub 镜像下载 PDF，Unpaywall 开放获取兜底；支持中国专利号（CN#########[AU]）通过 Google Patents 下载 PDF；并把拿不到的文献生成可点击的批量获取清单。
 
 **这不是网页正文抓取工具。** 插件不解析网页正文、不做 readability / HTML 转纯文本，
 也没有「把网页塞给模型」这类能力。它只做四件事：**检索文献元数据、下载学术 PDF、下载中国专利 PDF、生成获取清单 HTML**。

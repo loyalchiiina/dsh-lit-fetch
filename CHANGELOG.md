@@ -1,8 +1,25 @@
 # Changelog
 
+## 1.1.1 (2026-12-19)
+
+> 适配 DSH 内核 0.3.0-rc.4 · 插件 1.1.1
+
+### 文档修正：内核适配版本描述
+
+- 1.1.0 文档误写「适配 DSH 内核 0.2.2-rc.1」（沿用了 1.0.8 旧 README 的过时句子，发布前未重新实测）。
+- 实测当前桌面端：应用 `@deepseek-ai/dsh-desktop`、内核 `@deepseek-ai/dsh`、`@deepseek-ai/dsh-tools` 均为 **0.3.0-rc.4**；npm `@deepseek-ai/dsh` 的 `latest` 同为 0.3.0-rc.4。
+- 修正 `README.md`（中英两处）、`README-zh.md` 与 `CHANGELOG.md` 的内核适配版本句为 0.3.0-rc.4。功能与 `lib/index.js` 相对 1.1.0 无改动。
+- 依赖声明复核：`peerDependencies["@deepseek-ai/dsh"] = ">=0.1.7-rc.1"`、`peerDependencies["@deepseek-ai/dsh-tools"] = "^0.1.7-rc.1 || ^0.2.0-rc.1 || ^0.3.0-0"`，0.3.0-rc.4 均落在允许范围内。
+
+### Docs fix: kernel version statement
+
+- 1.1.0 docs wrongly claimed DSH kernel 0.2.2-rc.1, a stale sentence carried over from the 1.0.8 README without re-verification.
+- Verified on the current desktop install: `@deepseek-ai/dsh-desktop`, `@deepseek-ai/dsh` and `@deepseek-ai/dsh-tools` are all **0.3.0-rc.4**; npm `latest` for `@deepseek-ai/dsh` is also 0.3.0-rc.4.
+- Corrected the kernel adaptation statement in `README.md` (Chinese and English), `README-zh.md` and `CHANGELOG.md`. No functional change in `lib/index.js` compared with 1.1.0.
+
 ## 1.1.0 (2026-12-19)
 
-> 适配 DSH 内核 0.2.2-rc.1 · 插件 1.1.0
+> 适配 DSH 内核 0.3.0-rc.4 · 插件 1.1.0
 
 ### 新功能：中国专利 PDF 下载
 
