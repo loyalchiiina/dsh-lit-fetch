@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Literature Search & Fetch",
-    "description": "Academic literature search and PDF download: look up papers by DOI or keyword (Crossref/OpenAlex), fetch PDFs through Sci-Hub mirrors with a Unpaywall open-access fallback, and generate a batch-access manifest. Not a web-page text extractor."
+    "title": "Literature & Patent Fetch",
+    "description": "Academic literature and Chinese patent search & download: look up papers by DOI or keyword (Crossref/OpenAlex), fetch PDFs through Sci-Hub mirrors with a Unpaywall open-access fallback; download Chinese patent PDFs by patent number via Google Patents, and generate a batch-access manifest. Not a web-page text extractor."
   }
 }

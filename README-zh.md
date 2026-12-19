@@ -1,20 +1,21 @@
-# dsh-lit-fetch · 学术文献检索与 PDF 下载
+# dsh-lit-fetch · 学术文献与中国专利 PDF 下载
 
-> DSH 插件。按 DOI/关键词检索学术文献元数据，遍历 Sci-Hub 镜像下载 PDF，Unpaywall 开放获取兜底，并把拿不到的文献生成可点击的批量获取清单。
+> DSH 插件。按 DOI/关键词检索学术文献元数据，遍历 Sci-Hub 镜像下载 PDF，Unpaywall 开放获取兜底；支持中国专利号（CN#########[AU]）通过 Google Patents 下载 PDF；并把拿不到的文献生成可点击的批量获取清单。
 
 **这不是网页正文抓取工具。** 插件不解析网页正文、不做 readability / HTML 转纯文本，
-也没有「把网页塞给模型」这类能力。它只做三件事：**检索文献元数据、下载 PDF 文件、生成获取清单 HTML**。
+也没有「把网页塞给模型」这类能力。它只做四件事：**检索文献元数据、下载学术 PDF、下载中国专利 PDF、生成获取清单 HTML**。
 
 完整对照文档见 [English README](./README.md)。
 
 ---
 
-## 一、三个工具
+## 一、四个工具
 
 | 工具 | 作用 | 关键实现 |
 |---|---|---|
 | `search_papers` | 按 DOI 精确查询、按标题/关键词检索 | DOI 走 Crossref `works/{doi}`；关键词走 OpenAlex `works?search=` |
-| `download_papers` | 按 DOI 批量下载 PDF | Sci-Hub 8 镜像优先 → Unpaywall 兜底，并发下载 + PDF 校验 |
+| `download_papers` | 按 DOI 批量下载学术 PDF | Sci-Hub 8 镜像优先 → Unpaywall 兜底，并发下载 + PDF 校验 |
+| `download_patents` | 按专利号批量下载中国专利 PDF | Google Patents 页面提取 PDF URL，校验 %PDF- 魔数与最小体积 |
 | `generate_manifest` | 生成可点击的批量获取清单 HTML | 输出 `批量获取入口.html`，含 DOI 官方链接与状态徽章 |
 
 ### 1. `search_papers` — 文献检索
@@ -68,7 +69,36 @@
 > `summary.total`。`summary.downloaded` 只统计 `status === 'ok'`，`summary.failed` 是
 > `results.length - downloaded`（按记录条数算，不是按论文篇数算）。
 
-### 3. `generate_manifest` — 批量获取清单
+### 3. `download_patents` — 中国专利 PDF 下载
+
+入参 `patents` 是 JSON 字符串（`[{"idx":1,"title":"...","patentNumber":"CN218501994U","inventor":"","date":""}]`），
+`outputDir` 为绝对路径。
+
+**专利号格式校验**：必须匹配 `^CN\d{8,9}[AU]$`（CN + 8~9 位数字 + A/U 后缀）。
+- `A` = 发明专利申请公开
+- `U` = 实用新型专利
+
+单篇下载流程：
+
+1. **访问 Google Patents 页面**：请求 `https://patents.google.com/patent/<patentNumber>/en`（页面超时 25 秒）。
+2. **提取 PDF URL**：优先读取页面 `<meta name="citation_pdf_url" content="...">`；没有时用兜底正则 `https:\/\/[a-z0-9.-]+\.storage\.googleapis\.com\/[^\s"'<>\\]+\.pdf` 从 HTML 中提取 PDF 直链。
+3. **下载并校验**：下载 PDF（读取超时 180 秒），校验前 5 字节必须是 `%PDF-`，且文件 **≥ 3000 字节**。
+4. **落盘**：文件名直接使用专利号（如 `CN218501994U.pdf`）。
+
+**每篇状态枚举（共 5 种）**：
+
+| 状态 | 含义 |
+|---|---|
+| `ok` | 下载成功 |
+| `invalid` | 专利号格式不合法（非 CN 开头或非 8~9 位数字或缺少 A/U 后缀） |
+| `page-fail` | Google Patents 页面请求失败（HTTP 4xx/5xx） |
+| `no-pdf` | 页面中未找到 PDF URL |
+| `dl-fail` | PDF 下载失败或校验不通过 |
+| `error` | 其他异常（网络错误等） |
+
+**文件名规则**：`<patentNumber>.pdf`（如 `CN218501994U.pdf`），无需 DOI。
+
+### 4. `generate_manifest` — 批量获取清单
 
 - 入参 `papers` 是 JSON 字符串，`outputDir` 为输出目录，`filename` 默认 `批量获取入口.html`。
 - 生成固定中文界面的 HTML：标题「批量获取入口 — 共 N 篇」，表格列

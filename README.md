@@ -1,17 +1,17 @@
 # dsh-lit-fetch
 
-> **功能描述**：免费文献下载：给 DOI、标题或作者就能定位论文，走开放获取渠道拿到 PDF，不需要付费订阅，也不需要 API Key。适配 DSH 内核 0.2.2-rc.1。
+> **功能描述**：免费文献与中国专利下载：给 DOI、标题或作者就能定位论文，走开放获取渠道拿到 PDF；给中国专利号（CN#########[AU]）可经 Google Patents 下载专利 PDF。不需要付费订阅，也不需要 API Key。适配 DSH 内核 0.2.2-rc.1。
 >
-> **English**: Free literature fetching: give it a DOI, a title or an author and it locates the paper and pulls the PDF through open-access routes, with no paid subscription and no API key. Adapts DSH kernel 0.2.2-rc.1.
+> **English**: Free literature and Chinese patent fetching: give it a DOI, a title or an author and it locates the paper and pulls the PDF through open-access routes; give it a Chinese patent number (CN#########[AU]) and it downloads the patent PDF via Google Patents. No paid subscription, no API key. Adapts DSH kernel 0.2.2-rc.1.
 
 
-DSH literature fetcher — search academic papers, download PDFs by DOI (Sci-Hub mirrors with Open Access fallback), and generate a batch-access HTML manifest.
+DSH literature fetcher — search academic papers, download PDFs by DOI (Sci-Hub mirrors with Open Access fallback), download Chinese patent PDFs via Google Patents, and generate a batch-access HTML manifest.
 
-DSH 文献获取插件 — 快捷搜索学术文献、通过 DOI 批量下载 PDF（Sci-Hub 镜像 + 开放获取兜底）、生成批量获取清单 HTML。
+DSH 文献获取插件 — 快捷搜索学术文献、通过 DOI 批量下载 PDF（Sci-Hub 镜像 + 开放获取兜底）、按中国专利号下载专利 PDF、生成批量获取清单 HTML。
 
-> **这不是网页正文抓取工具。** 插件不解析网页正文、不做 readability/HTML 转文本，只做三件事：
-> 检索文献元数据、下载 PDF 文件、生成可点击的获取清单。
-> **This is not a web-page text extractor.** No readability/HTML-to-text; only metadata search, PDF download, and manifest generation.
+> **这不是网页正文抓取工具。** 插件不解析网页正文、不做 readability/HTML 转文本，只做四件事：
+> 检索文献元数据、下载学术 PDF、下载中国专利 PDF、生成可点击的获取清单。
+> **This is not a web-page text extractor.** No readability/HTML-to-text; only metadata search, academic PDF download, Chinese patent PDF download, and manifest generation.
 
 ## 功能总览 · At a glance（中英对照 / Bilingual）
 
@@ -49,6 +49,18 @@ DSH 文献获取插件 — 快捷搜索学术文献、通过 DOI 批量下载 PD
 | 每行含序号、标题（链到 `https://doi.org/<DOI>`）、第一作者、年份、期刊、状态徽章、`下载PDF` 按钮 | Each row: index, title (linked to `https://doi.org/<DOI>`), first author, year, journal, status badge, download button |
 | 提供「顺序打开全部」按钮，逐条间隔 800 ms 打开 | An "open all in order" button opens each link 800 ms apart |
 
+### 专利 / Patent
+
+| 中文 | English |
+|---|---|
+| `download_patents`：按中国专利号批量下载 PDF | `download_patents`: batch Chinese patent PDF download by patent number |
+| 专利号校验：仅接受 `^CN\d{8,9}[AU]$`（CN + 8~9 位数字 + A/U） | Patent-number check: accepts only `^CN\d{8,9}[AU]$` (CN + 8–9 digits + A/U) |
+| 流程：请求 `patents.google.com/patent/<号>/en` → 取 `<meta name="citation_pdf_url">`（或 `*.storage.googleapis.com/**.pdf`）→ 下载 | Flow: fetch `patents.google.com/patent/<no>/en` → read `<meta name="citation_pdf_url">` (or `*.storage.googleapis.com/**.pdf`) → download |
+| 校验：前 5 字节 `%PDF-` + 文件 ≥3000 字节 | Checks: first 5 bytes `%PDF-` and file ≥3000 bytes |
+| 文件名：`<专利号>.pdf`（如 `CN218501994U.pdf`） | Filename: `<patentNumber>.pdf` (e.g. `CN218501994U.pdf`) |
+| 状态：`ok` / `invalid` / `page-fail` / `no-pdf` / `dl-fail` / `not-pdf` / `too-small` / `error` | Status: `ok` / `invalid` / `page-fail` / `no-pdf` / `dl-fail` / `not-pdf` / `too-small` / `error` |
+| 页面超时 25 秒、PDF 读取超时 180 秒；部分网络需代理才能访问 Google | Page timeout 25 s, PDF read timeout 180 s; some networks need a proxy for Google |
+
 ### 宿主路由 / Host route
 
 | 中文 | English |
@@ -80,6 +92,7 @@ DSH 文献获取插件 — 快捷搜索学术文献、通过 DOI 批量下载 PD
 1. **搜索 · Search**：「帮我找关于 static mixer CFD 的文献」→ agent 调用 `search_papers`
 2. **下载 · Download**：「把这些 DOI 下载到 `D:\papers\`」→ agent 调用 `download_papers`
 3. **生成清单 · Manifest**：「给没下载到的文献生成获取清单」→ agent 调用 `generate_manifest`
+4. **专利 · Patent**：「下载 CN218501994U、CN102358760A 的专利 PDF 到 `D:\patents\`」→ agent 调用 `download_patents`
 
 ## 下载策略 · Download strategy
 

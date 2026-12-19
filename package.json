@@ -1,6 +1,6 @@
 {
   "name": "dsh-lit-fetch",
-  "version": "1.0.8",
+  "version": "1.1.0",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -26,7 +26,7 @@
     "screenshots.json"
   ],
   "license": "MIT",
-  "description": "学术文献检索与 PDF 下载 / Academic literature search & PDF download — 按 DOI（Crossref）或关键词（OpenAlex）检索文献元数据，遍历 8 个 Sci-Hub 镜像下载 PDF 并以 Unpaywall 开放获取兜底，校验 %PDF- 魔数与最小体积，生成可点击的批量获取清单 HTML。不是网页正文抓取工具。 · Looks up papers by DOI (Crossref) or keyword (OpenAlex), downloads PDFs through 8 Sci-Hub mirrors with an Unpaywall open-access fallback, validates %PDF- magic bytes and minimum size, and emits a clickable batch-access HTML manifest. Not a web-page text extractor.",
+  "description": "学术文献与中国专利 PDF 下载 / Academic literature & Chinese patent PDF download — 按 DOI（Crossref）或关键词（OpenAlex）检索文献元数据，遍历 8 个 Sci-Hub 镜像下载 PDF 并以 Unpaywall 开放获取兜底；支持中国专利号（CN#########[AU]）通过 Google Patents 下载 PDF；校验 %PDF- 魔数与最小体积，生成可点击的批量获取清单 HTML。不是网页正文抓取工具。 · Looks up papers by DOI (Crossref) or keyword (OpenAlex), downloads PDFs through 8 Sci-Hub mirrors with an Unpaywall open-access fallback; downloads Chinese patents (CN#########[AU]) via Google Patents; validates %PDF- magic bytes and minimum size, and emits a clickable batch-access HTML manifest. Not a web-page text extractor.",
   "keywords": [
     "dsh-plugin",
     "deepseek-harness",
@@ -34,7 +34,10 @@
     "scihub",
     "doi",
     "pdf-download",
-    "academic"
+    "academic",
+    "patent",
+    "chinese-patent",
+    "google-patents"
   ],
   "repository": {
     "type": "git",
@@ -60,12 +63,12 @@
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.2",
     "@deepseek-ai/dsh": ">=0.1.7-rc.1",
-    "@deepseek-ai/dsh-tools": "^0.1.7-rc.1 || ^0.2.0-rc.1"
+    "@deepseek-ai/dsh-tools": "^0.1.7-rc.1 || ^0.2.0-rc.1 || ^0.3.0-0"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "^4.0.2",
     "@deepseek-ai/dsh": ">=0.1.7-rc.1",
-    "@deepseek-ai/dsh-tools": "^0.1.7-rc.1 || ^0.2.0-rc.1"
+    "@deepseek-ai/dsh-tools": "^0.1.7-rc.1 || ^0.2.0-rc.1 || ^0.3.0-0"
   },
   "engines": {
     "node": "^22.19.0 || >=24.0.0"

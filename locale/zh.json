@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "学术文献检索与下载",
-    "description": "学术文献检索与 PDF 下载：按 DOI 或关键词查文献（Crossref/OpenAlex），遍历 Sci-Hub 镜像下载 PDF 并以 Unpaywall 开放获取兜底，生成批量获取清单。不是网页正文抓取工具。"
+    "title": "文献与专利检索下载",
+    "description": "学术文献与中国专利检索下载：按 DOI 或关键词查文献（Crossref/OpenAlex），遍历 Sci-Hub 镜像下载 PDF 并以 Unpaywall 开放获取兜底；支持中国专利号经 Google Patents 下载专利 PDF，生成批量获取清单。不是网页正文抓取工具。"
   }
 }

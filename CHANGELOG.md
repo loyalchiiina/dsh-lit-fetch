@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.0 (2026-12-19)
+
+> 适配 DSH 内核 0.2.2-rc.1 · 插件 1.1.0
+
+### 新功能：中国专利 PDF 下载
+
+- 新增第四个工具 `download_patents`：支持中国专利号（CN#########[AU] 格式）通过 Google Patents 下载 PDF
+- 工作流程：访问 Google Patents 页面 → 提取 PDF URL → 下载并校验 %PDF- 魔数与最小体积
+- 支持实用新型（U 后缀）与发明公开（A 后缀）两种专利类型
+- 文件名直接使用专利号（如 `CN218501994U.pdf`），无需 DOI
+
+### New feature: Chinese patent PDF download
+
+- Added fourth tool `download_patents`: supports Chinese patent numbers (CN#########[AU] format) via Google Patents
+- Workflow: fetch Google Patents page → extract PDF URL → download and validate %PDF- magic bytes and minimum size
+- Supports both utility models (U suffix) and invention publications (A suffix)
+- Uses patent number as filename (e.g., `CN218501994U.pdf`), no DOI required
 
 ## 1.0.8 (2026-11-16)
 
