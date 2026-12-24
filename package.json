@@ -1,6 +1,6 @@
 {
   "name": "dsh-lit-fetch",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -63,12 +63,12 @@
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.2",
     "@deepseek-ai/dsh": ">=0.1.7-rc.1",
-    "@deepseek-ai/dsh-tools": "^0.1.7-rc.1 || ^0.2.0-rc.1 || ^0.3.0-0"
+    "@deepseek-ai/dsh-tools": ">=0.1.7-rc.1"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "^4.0.2",
     "@deepseek-ai/dsh": ">=0.1.7-rc.1",
-    "@deepseek-ai/dsh-tools": "^0.1.7-rc.1 || ^0.2.0-rc.1 || ^0.3.0-0"
+    "@deepseek-ai/dsh-tools": ">=0.1.7-rc.1"
   },
   "engines": {
     "node": "^22.19.0 || >=24.0.0"
